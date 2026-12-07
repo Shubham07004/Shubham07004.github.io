@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham | Backend & AI Agent Developer</title>
+<meta name="description" content="Portfolio of Shubham, final-year B.Tech student at NSUT Delhi. Backend-focused full-stack developer building LLM agents and reliable Node.js services.">
+<style>
+  :root{
+    --bg:#0b0f17; --surface:#121826; --surface2:#182033; --text:#e6eaf2; --muted:#93a0b8;
+    --accent:#6ee7b7; --accent2:#60a5fa; --border:#222c42; --radius:14px;
+  }
+  :root[data-theme="light"]{
+    --bg:#f6f8fc; --surface:#ffffff; --surface2:#eef2fa; --text:#10172a; --muted:#56637d;
+    --accent:#059669; --accent2:#2563eb; --border:#dde4f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h2{font-size:1.7rem;margin-bottom:28px;letter-spacing:-.02em}
+  h2 span{color:var(--accent)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:700;font-size:1.1rem;color:var(--text)}
+  .logo b{color:var(--accent)}
+  .links{display:flex;gap:22px;align-items:center}
+  .links a{color:var(--muted);font-size:.92rem}
+  .links a:hover{color:var(--text);text-decoration:none}
+  #theme{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.9rem}
+  @media(max-width:720px){.links a:not(#theme){display:none}}
+
+  /* hero */
+  .hero{padding:96px 0 72px}
+  .tag{display:inline-block;font-size:.8rem;color:var(--accent);border:1px solid var(--border);background:var(--surface);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;letter-spacing:-.03em;margin-bottom:16px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:680px;font-size:1.05rem}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--border);color:var(--text);background:var(--surface)}
+  .btn:hover{text-decoration:none;border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#04130d;border-color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:44px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .stat b{display:block;font-size:1.7rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.85rem}
+
+  /* cards */
+  .grid{display:grid;gap:20px}
+  .projects{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card h3{font-size:1.15rem;margin-bottom:2px}
+  .sub{color:var(--muted);font-size:.85rem;margin-bottom:12px}
+  .card ul{padding-left:18px;color:var(--muted);font-size:.92rem;flex:1}
+  .card li{margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+  .chip{font-size:.75rem;background:var(--surface2);border:1px solid var(--border);padding:3px 10px;border-radius:99px;color:var(--text)}
+  .card .row{display:flex;gap:14px;font-size:.9rem;font-weight:600}
+  .live{color:var(--accent)!important}
+
+  /* timeline / education */
+  .item{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--border)}
+  .item:last-child{border:none}
+  .item b{display:block}
+  .item small{color:var(--muted)}
+  .item .r{text-align:right;color:var(--accent);font-weight:600}
+  .box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 24px}
+  .intern{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .intern ul{padding-left:18px;color:var(--muted);margin-top:10px}
+  .intern li{margin-bottom:8px}
+  .intern li b{color:var(--text)}
+
+  /* skills */
+  .skills{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .skills .card h3{font-size:1rem;color:var(--accent)}
+  .skills .chips{margin-bottom:0}
+
+  /* achievements */
+  .ach li{margin-bottom:10px;color:var(--muted)}
+  .ach{padding-left:20px}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 24px}
+  .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+  footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:.6s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">shubham<b>.dev</b></a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">Open to opportunities</span>
+    <h1>Hi, I'm <em>Shubham</em>.<br>I build LLM agents &amp; reliable backends.</h1>
+    <p>Final-year B.Tech student at NSUT Delhi and backend-focused full-stack developer. I build LLM-powered agents with tool calling (LangGraph, LangChain) and ship dependable services in Node.js with MongoDB and Redis. Keen to apply this to LLM-driven search and matching products in production.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn" id="resumeBtn" href="Shubham_Resume.pdf" download>Download resume</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>900+</b><span>DSA problems solved</span></div>
+      <div class="stat"><b>1670</b><span>LeetCode rating</span></div>
+      <div class="stat"><b>3</b><span>Projects shipped</span></div>
+      <div class="stat"><b>Elite</b><span>NPTEL Java, IIT Kharagpur</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="reveal"><span>/</span> Projects</h2>
+    <div class="grid projects">
+
+      <article class="card reveal">
+        <h3>VertexAI</h3>
+        <div class="sub">LLM Coding Agent Platform · Deployed</div>
+        <ul>
+          <li>LLM-powered coding agent built with LangGraph and LangChain (via OpenRouter API) using 6 file-system tools to build and edit a project from plain-English prompts.</li>
+          <li>Streams every agent step to the React UI over Server-Sent Events, so the file tree, Monaco editor and sandboxed live preview update in real time. Frontend live on AWS CloudFront.</li>
+          <li>Microservices backend: API gateway plus 6 Dockerized REST services (auth, project, file, AI, terminal, payments) with Redis-backed sessions and identity passed via injected headers.</li>
+          <li>Reliable billing with usage-based credits, atomic MongoDB deduction and Razorpay HMAC signature verification to prevent overdraft, double-spending and forged payments.</li>
+        </ul>
+        <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Redis</span><span class="chip">MongoDB</span><span class="chip">Docker</span></div>
+        <div class="row"><a class="live" data-link="vertexLive" href="#" target="_blank" rel="noopener">Live ↗</a><a data-link="vertexGithub" href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+
+      <article class="card reveal">
+        <h3>TransactEase</h3>
+        <div class="sub">Transaction Service · REST API</div>
+        <ul>
+          <li>Reliable money-transfer API using multi-document ACID transactions and idempotency keys, so failures roll back cleanly and retries never create duplicate transfers.</li>
+          <li>Immutable double-entry ledger enforced with Mongoose hooks, with balances computed on demand via aggregation pipelines for an auditable data trail.</li>
+          <li>JWT/bcrypt authentication, role-based access control and a TTL-indexed token blacklist, plus unique and compound indexes for integrity and speed.</li>
+        </ul>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">Mongoose</span><span class="chip">JWT</span></div>
+        <div class="row"><a data-link="transactGithub" href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+
+      <article class="card reveal">
+        <h3>FoodLoop</h3>
+        <div class="sub">Food Video Platform · Full-Stack, Deployed</div>
+        <ul>
+          <li>Reels-style platform with autoplaying food videos (IntersectionObserver API), likes and saves, and partner-only uploads with separate JWT/bcrypt auth for users and food partners.</li>
+          <li>Per-user feed API that tags each video with the viewer's saved state, using a hash Set for O(1) lookups and atomic MongoDB $inc updates for counts.</li>
+          <li>Video upload API using Multer and ImageKit cloud storage, storing only the URL in MongoDB. Frontend deployed on Vercel.</li>
+        </ul>
+        <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MongoDB</span><span class="chip">JWT</span><span class="chip">ImageKit</span></div>
+        <div class="row"><a class="live" data-link="foodLive" href="#" target="_blank" rel="noopener">Live ↗</a><a data-link="foodGithub" href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="reveal"><span>/</span> Experience</h2>
+    <div class="intern reveal">
+      <div class="item" style="padding-top:0;border:none">
+        <div><b>Intern, Grid Management Division</b><small>Central Electricity Authority (CEA)</small></div>
+        <div class="r">May 2026 – Jul 2026</div>
+      </div>
+      <ul>
+        <li><b>Data accuracy:</b> verified regional and All-India power generation and demand data, cross-checking every figure for accuracy and consistency before compiling the Monthly Power Supply Position (PSP) report.</li>
+        <li><b>Analysis:</b> analyzed sector-wise installed capacity trends (Aug 2025 – Apr 2026) and documented the key finding that renewables crossed 50% of India's total installed capacity.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="reveal"><span>/</span> Technical Skills</h2>
+    <div class="grid skills">
+      <div class="card reveal"><h3>Languages</h3><div class="chips"><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div></div>
+      <div class="card reveal"><h3>AI &amp; Agents</h3><div class="chips"><span class="chip">LLM Integration</span><span class="chip">Tool Calling</span><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">OpenRouter API</span><span class="chip">SSE</span></div></div>
+      <div class="card reveal"><h3>Backend &amp; Reliability</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">Microservices</span></div></div>
+      <div class="card reveal"><h3>Databases</h3><div class="chips"><span class="chip">MongoDB</span><span class="chip">Redis</span></div></div>
+      <div class="card reveal"><h3>Frontend &amp; Deployment</h3><div class="chips"><span class="chip">React.js</span><span class="chip">Docker</span><span class="chip">AWS CloudFront</span><span class="chip">Vercel</span></div></div>
+      <div class="card reveal"><h3>CS Fundamentals</h3><div class="chips"><span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">OS</span><span class="chip">CN</span><span class="chip">DBMS</span></div></div>
+      <div class="card reveal"><h3>Developer Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2 class="reveal"><span>/</span> Education &amp; Achievements</h2>
+    <div class="box reveal">
+      <div class="item"><div><b>B.Tech, Electrical Engineering</b><small>Netaji Subhas University of Technology, Delhi</small></div><div class="r">2023–27 · CGPA 7.18</div></div>
+      <div class="item"><div><b>CBSE Class XII</b><small>Sarvodaya Boys Sr. Sec. School, Naraina</small></div><div class="r">2022 · 79.6%</div></div>
+      <div class="item"><div><b>CBSE Class X</b><small>Govt. Boys Sr. Sec. School (2nd Shift)</small></div><div class="r">2020 · 86.2%</div></div>
+    </div>
+    <h2 class="reveal" style="margin-top:44px;font-size:1.3rem">Achievements</h2>
+    <ul class="ach reveal">
+      <li>Solved 900+ problems on LeetCode, GeeksforGeeks and Codeforces, reaching a 1670 LeetCode rating through consistent practice and discipline.</li>
+      <li>Earned Elite certification in Programming in Java from NPTEL, IIT Kharagpur.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 class="reveal"><span>/</span> Let's connect</h2>
+    <p class="reveal">I'm looking for opportunities where I can build LLM-driven products and dependable backend systems. Reach out any time.</p>
+    <div class="cta reveal" style="justify-content:center">
+      <a class="btn primary" href="mailto:shubham.nsut-ug23@nsut.ac.in">shubham.nsut-ug23@nsut.ac.in</a>
+      <a class="btn" href="tel:+918586814066">+91 8586814066</a>
+    </div>
+    <div class="socials reveal">
+      <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" data-link="leetcode" href="#" target="_blank" rel="noopener">LeetCode</a>
+      <a class="btn" data-link="codeforces" href="#" target="_blank" rel="noopener">Codeforces</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Shubham · NSUT Delhi</footer>
+
+<script>
+  /* ============ EDIT YOUR LINKS HERE ============
+     Replace each "#" with your real URL. Links left as "#" are hidden automatically. */
+  const LINKS = {
+    github:        "https://github.com/Shubham07004/",
+    linkedin:      "https://www.linkedin.com/in/shubham-12451a290/",
+    leetcode:      "https://leetcode.com/u/_ydv__shubham/",
+    codeforces:    "https://codeforces.com/profile/ydv_shubh2004",
+    vertexLive:    "https://d76d1h1ucnvzo.cloudfront.net",
+    vertexGithub:  "https://github.com/Shubham07004/vertexai",
+    transactGithub:"https://github.com/Shubham07004/TransactEase",
+    foodLive:      "https://food-loop-lovat.vercel.app/",
+    foodGithub:    "https://github.com/Shubham07004/FoodLoop"
+  };
+  /* Put your resume PDF next to index.html and name it Shubham_Resume.pdf */
+  /* ============================================== */
+
+  document.querySelectorAll("[data-link]").forEach(a=>{
+    const url = LINKS[a.dataset.link];
+    if(url && url !== "#") a.href = url; else a.style.display = "none";
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // theme toggle (remembered per browser, safe if storage is blocked)
+  const root = document.documentElement, btn = document.getElementById("theme");
+  let saved = null; try{ saved = localStorage.getItem("theme"); }catch(e){}
+  if(saved) root.dataset.theme = saved;
+  const sync = () => btn.textContent = root.dataset.theme === "light" ? "🌙" : "☀️";
+  sync();
+  btn.onclick = () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try{ localStorage.setItem("theme", root.dataset.theme); }catch(e){}
+    sync();
+  };
+
+  // scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
